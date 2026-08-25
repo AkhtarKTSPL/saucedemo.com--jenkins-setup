@@ -4,13 +4,6 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
-            steps {
-                echo 'Checking out source code...'
-                checkout scm
-            }
-        }
-
         stage('Clean') {
             steps {
                 echo 'Cleaning previous build...'
@@ -29,7 +22,6 @@ pipeline {
     post {
 
         always {
-            echo 'Publishing test results...'
             junit 'target/surefire-reports/*.xml'
         }
 
