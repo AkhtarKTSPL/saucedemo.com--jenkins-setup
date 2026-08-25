@@ -2,7 +2,25 @@ pipeline {
 
     agent any
 
+    tools {
+        maven 'Maven-3.9.16'
+    }
+
     stages {
+
+        stage('Check Maven') {
+            steps {
+                bat '''
+                    echo ============================
+                    echo Checking Maven
+                    echo ============================
+                    echo MAVEN_HOME=%MAVEN_HOME%
+                    echo PATH=%PATH%
+                    where mvn
+                    mvn -version
+                '''
+            }
+        }
 
         stage('Clean') {
             steps {
